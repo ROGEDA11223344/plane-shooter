@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Rogeda Island - Galaxy Strike | Art Toys, Streetwear & Collectibles</title>
+<meta name="description" content="Play Galaxy Strike, a retro arcade plane shooter at Rogeda Island and explore a world of art toys, Funko Pop, Bearbrick, Kaws figures, streetwear, fashion accessories and collectibles. 5 bosses, 5 themes, worldwide fast shipping.">
+<meta name="keywords" content="Rogeda, plane shooter, arcade game, Galaxy Strike, Figure, FunkoPop, Bearbrick, Kaws, streetwear, fashion accessories, collectibles, art toys, vinyl toys, sneakerhead, designer toys, limited edition, hypebeast, dropshipping">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Rogeda Island">
+<meta name="theme-color" content="#0f0c29">
+<link rel="canonical" href="https://www.rogeda.com/">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rogeda Island">
+<meta property="og:title" content="Rogeda Island - Galaxy Strike | Art Toys & Streetwear">
+<meta property="og:description" content="Play and shop at Rogeda Island: a retro arcade plane shooter with 5 bosses, art toys, Funko Pop, Bearbrick, Kaws figures, streetwear and collectibles with worldwide shipping.">
+<meta property="og:url" content="https://www.rogeda.com/">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rogeda Island - Galaxy Strike">
+<meta name="twitter:description" content="Art toys, streetwear and collectibles from Rogeda Island. Play the Galaxy Strike arcade shooter now.">
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Rogeda Island",
+  "url": "https://www.rogeda.com/",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.rogeda.com/?s={search_term_string}",
+    "query-input": "required name=search_term_string"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Rogeda Island",
+    "url": "https://www.rogeda.com/",
+    "logo": { "@type": "ImageObject", "url": "https://www.rogeda.com/logo.png" },
+    "sameAs": [
+      "https://www.facebook.com/rogedaisland",
+      "https://www.tiktok.com/@rogedaisland",
+      "https://www.instagram.com/rogedaisland",
+      "https://www.youtube.com/@rogedaisland"
+    ]
+  }
+}
+</script>
+<style>
+  /* ============ Five themes (switch CSS vars via body class) ============ */
+  :root, body[data-theme="neon"] {
+    --bg-1: #0f0c29; --bg-2: #302b63; --bg-3: #24243e;
+    --accent: #22d3ee; --accent-2: #a855f7;
+    --c-player:#22d3ee; --c-bullet:#fef08a; --c-enemy:#fb7185; --c-boss:#a855f7; --c-power:#4ade80; --c-enemy-bullet:#f87171; --c-shield:#60a5fa;
+  }
+  :root { --canvas-w: 600px; --canvas-h: 800px; }
+  body[data-theme="sunset"] {
+    --bg-1: #2d0b00; --bg-2: #6a1b2d; --bg-3: #3a0d2b;
+    --accent: #ff9d5c; --accent-2: #ff5e7e;
+    --c-player:#ff9f1c; --c-bullet:#ffe066; --c-enemy:#ff6b6b; --c-boss:#ff5e7e; --c-power:#06d6a0; --c-enemy-bullet:#ff9770; --c-shield:#4cc9f0;
+  }
+  body[data-theme="forest"] {
+    --bg-1: #0a1a12; --bg-2: #14532d; --bg-3: #0f2e1f;
+    --accent: #4ade80; --accent-2: #facc15;
+    --c-player:#4ade80; --c-bullet:#fde047; --c-enemy:#fb7185; --c-boss:#facc15; --c-power:#22d3ee; --c-enemy-bullet:#f87171; --c-shield:#38bdf8;
+  }
+  body[data-theme="arctic"] {
+    --bg-1: #0b1e33; --bg-2: #1e3a5f; --bg-3: #142c47;
+    --accent: #7dd3fc; --accent-2: #c7d2fe;
+    --c-player:#7dd3fc; --c-bullet:#fde68a; --c-enemy:#fca5a5; --c-boss:#a5b4fc; --c-power:#5eead4; --c-enemy-bullet:#f9a8d4; --c-shield:#93c5fd;
+  }
+  body[data-theme="royal"] {
+    --bg-1: #1a0b2e; --bg-2: #3b0f5e; --bg-3: #241047;
+    --accent: #f0abfc; --accent-2: #fbbf24;
+    --c-player:#67e8f9; --c-bullet:#fde047; --c-enemy:#f9a8d4; --c-boss:#fbbf24; --c-power:#86efac; --c-enemy-bullet:#fb7185; --c-shield:#a5b4fc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+    background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+    color: #eef2ff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 14px 18px;
+    transition: background 0.5s;
+  }
+  .bg-grid {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: drift 20s linear infinite;
+  }
+  @keyframes drift { from { background-position: 0 0; } to { background-position: 0 40px; } }
+
+  /* Visitor counter bar at the very top */
+  .visitor-bar {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 1400px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 10px 26px;
+    padding: 8px 16px;
+    margin-bottom: 8px;
+    font-size: 12.5px; letter-spacing: 0.5px; color: rgba(255,255,255,0.72);
+    background: linear-gradient(90deg, rgba(34,211,238,0.08), rgba(168,85,247,0.08));
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 30px;
+  }
+  .visitor-bar .vb-item {
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  }
+  .visitor-bar .vb-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #4ade80; box-shadow: 0 0 8px #4ade80;
+    animation: vb-pulse 1.8s infinite;
+  }
+  .visitor-bar .vb-sq {
+    width: 8px; height: 8px; border-radius: 2px;
+  }
+  @keyframes vb-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .visitor-bar .vb-num { font-weight: 700; color: var(--accent); }
+  .visitor-bar .vb-today { font-weight: 700; color: var(--accent-2); }
+  @media (max-width: 700px) {
+    .visitor-bar { font-size: 11px; gap: 8px 16px; padding: 6px 12px; }
+  }
+
+  /* Top: centered brand + color switcher below */
+  .topbar {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 1400px;
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center;
+    margin-bottom: 20px; gap: 14px;
+  }
+  .topbar .brand {
+    font-size: 74px; font-weight: 800; letter-spacing: 5px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    text-align: center;
+    text-shadow: 0 0 40px rgba(34,211,238,0.35);
+  }
+  .topbar .brand small {
+    display: block; font-size: 15px; font-weight: 400; letter-spacing: 9px; color: rgba(255,255,255,0.5);
+    text-transform: uppercase; margin-top: 2px; -webkit-text-fill-color: rgba(255,255,255,0.5);
+  }
+  .theme-bar { display: flex; align-items: center; gap: 12px; }
+  .theme-label { font-size: 12px; color: rgba(255,255,255,0.55); letter-spacing: 1px; text-transform: uppercase; }
+  .theme-switcher { display: flex; gap: 10px; }
+  .theme-dot {
+    width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+    border: 2px solid rgba(255,255,255,0.2); position: relative;
+    transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .theme-dot:hover { transform: scale(1.12); }
+  .theme-dot.active { border-color: #fff; box-shadow: 0 0 14px rgba(255,255,255,0.4); }
+  .theme-dot .td-label {
+    position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%);
+    font-size: 10px; color: rgba(255,255,255,0.55); white-space: nowrap;
+  }
+  .theme-dot.active .td-label { color: #fff; }
+
+  .layout {
+    position: relative; z-index: 1;
+    display: flex; gap: 24px;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%; max-width: 1400px;
+  }
+
+  /* ===== Generic panel ===== */
+  .panel {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 16px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  }
+  .panel h3 {
+    font-size: 12px; letter-spacing: 1px; color: rgba(255,255,255,0.55);
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+
+  /* ===== Three-column layout ===== */
+  .layout { display: flex; gap: 20px; align-items: flex-start; justify-content: center; }
+  .left-col, .right-col { flex: 0 0 260px; display: flex; flex-direction: column; gap: 14px; }
+  .center-col { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+  /* Left: Player + Challenge */
+  .player-panel, .challenge-panel { display: flex; flex-direction: column; }
+  .challenge-panel .ch-title {
+    font-size: 20px; font-weight: 800; letter-spacing: 1px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    text-align: center; margin-bottom: 2px;
+  }
+  .ch-sub { text-align: center; font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 12px; }
+  .round-score {
+    text-align: center; padding: 12px; border-radius: 12px; margin-bottom: 14px;
+    background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.08);
+  }
+  .round-score .rs-label { font-size: 11px; letter-spacing: 1px; color: rgba(255,255,255,0.5); text-transform: uppercase; }
+  .round-score .rs-value {
+    font-size: 34px; font-weight: 800;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 6px; }
+  .field input, .field select {
+    width: 100%; padding: 11px 12px; border-radius: 10px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    color: #fff; font-size: 14px; font-family: inherit; outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field input:focus, .field select:focus { border-color: var(--accent); box-shadow: 0 0 12px rgba(34,211,238,0.25); }
+  .field select option { background: #1b1b2f; color: #fff; }
+  .player-card {
+    background: rgba(0,0,0,0.25); border-radius: 12px; padding: 14px; text-align: center;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .player-card .pc-name { font-size: 17px; font-weight: 700; margin-bottom: 2px; }
+  .player-card .pc-country { font-size: 12px; color: rgba(255,255,255,0.55); margin-bottom: 10px; }
+  .player-card .pc-score-label { font-size: 11px; letter-spacing: 1px; color: rgba(255,255,255,0.5); text-transform: uppercase; }
+  .player-card .pc-score {
+    font-size: 34px; font-weight: 800;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .ch-badge { font-size: 11px; color: rgba(255,255,255,0.45); line-height: 1.6; text-align: center; margin-top: 4px; }
+  .ch-badge b { color: var(--accent); font-weight: 600; }
+
+  /* Top 10 leaderboard */
+  .leaderboard .lb-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .lb-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 10px; border-radius: 8px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+  }
+  .lb-item .lb-rank { flex: 0 0 26px; text-align: center; font-weight: 700; font-size: 14px; color: rgba(255,255,255,0.6); display: flex; align-items: center; justify-content: center; }
+  .lb-item .lb-rank .trophy { font-size: 17px; line-height: 1; }
+  .lb-item:nth-child(1) .lb-rank, .lb-item:nth-child(2) .lb-rank, .lb-item:nth-child(3) .lb-rank {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .lb-item .lb-country { flex: 0 0 20px; font-size: 14px; }
+  .lb-item .lb-name { flex: 1 1 auto; font-size: 13px; color: #eef2ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lb-item .lb-score { font-size: 13px; font-weight: 700; color: var(--accent); }
+
+  /* Center: Score + Armory + Game */
+  .center-topbar {
+    display: flex; gap: 16px; align-items: stretch;
+    width: var(--canvas-w);
+  }
+  .score-panel { flex: 1 1 auto; }
+  .armory-panel {
+    flex: 0 0 170px; display: flex; flex-direction: column;
+  }
+  .armory-panel h3, .score-panel h3, .controls-panel h3 {
+    font-size: 11px; letter-spacing: 1px; color: rgba(255,255,255,0.55); text-transform: uppercase; margin-bottom: 8px;
+  }
+  .stat-grid { display: flex; flex-direction: column; gap: 10px; }
+  .stat { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .stat .label { color: rgba(255,255,255,0.55); font-size: 13px; white-space: nowrap; flex-shrink: 0; }
+  .stat .value { font-size: 22px; font-weight: 700; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .armory-stat { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+  .armory-stat .a-label { font-size: 11px; color: rgba(255,255,255,0.55); width: 46px; flex-shrink: 0; text-transform: uppercase; letter-spacing: .5px; }
+  .armory-stat .a-value { font-size: 15px; font-weight: 700; color: var(--accent); }
+  .lives-hearts { font-size: 16px; letter-spacing: 1px; line-height: 1; }
+  .shield-chip {
+    display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700;
+    background: rgba(96,165,250,0.15); border: 1px solid rgba(96,165,250,0.4); color: #93c5fd;
+  }
+  .shield-chip.off { opacity: .35; border-color: rgba(255,255,255,0.2); color: rgba(255,255,255,0.4); }
+
+  /* Right: Controls */
+  .controls-panel { display: flex; flex-direction: column; gap: 6px; }
+  .hint-row { display: flex; align-items: center; gap: 12px; }
+  .hint-row .hk { color: rgba(255,255,255,0.5); font-size: 12px; white-space: nowrap; }
+
+  .game-area { position: relative; }
+  #gameCanvas {
+    background: #05060f;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    box-shadow: 0 0 40px rgba(34,211,238,0.12), 0 12px 40px rgba(0,0,0,0.5);
+    display: block;
+    width: var(--canvas-w);
+    height: var(--canvas-h);
+    touch-action: none;
+  }
+  .overlay {
+    position: absolute; inset: 0; z-index: 5;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    background: rgba(10,8,25,0.85); backdrop-filter: blur(4px);
+    border-radius: 12px; text-align: center; padding: 20px;
+  }
+  .overlay.hidden { display: none; }
+  .overlay h1 { font-size: 40px; letter-spacing: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .overlay p { color: rgba(255,255,255,0.55); font-size: 14px; line-height: 1.7; max-width: 320px; }
+  .overlay .sub { font-size: 18px; color: #fff; margin-top: 4px; }
+
+  .btn {
+    border: none; cursor: pointer; font-family: inherit;
+    padding: 11px 28px; font-size: 15px; font-weight: 600; border-radius: 10px;
+    color: #0b0a1a; letter-spacing: 1px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transition: transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 6px 20px rgba(34,211,238,0.35);
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(168,85,247,0.4); }
+  .btn:active { transform: translateY(0); }
+
+  .controls { display: none; grid-template-columns: repeat(3, 72px); gap: 10px; justify-content: center; margin-top: 8px; }
+  .cbtn {
+    width: 72px; height: 60px; border-radius: 12px; font-size: 24px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #eef2ff;
+    cursor: pointer; user-select: none; display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+  }
+  .cbtn:active { background: rgba(34,211,238,0.25); }
+  .cbtn.wide { grid-column: span 2; }
+  .cbtn.fire {
+    grid-column: span 2; background: rgba(248,113,113,0.2); border-color: rgba(248,113,113,0.5); font-weight: 800;
+  }
+
+  .hint { color: rgba(255,255,255,0.5); font-size: 12px; line-height: 1.9; }
+  kbd {
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+    border-bottom-width: 2px; border-radius: 5px; padding: 1px 7px; font-size: 11px; font-family: inherit;
+  }
+
+  /* ===== Right ad section ===== */
+  .ad-column { flex: 0 0 300px; display: flex; flex-direction: column; gap: 20px; }
+  .ad-box {
+    background: linear-gradient(160deg, rgba(168,85,247,0.12), rgba(34,211,238,0.10));
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 24px 22px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+    text-align: center;
+  }
+  .ad-box .ad-title {
+    font-size: 18px; font-weight: 700; letter-spacing: 1px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 4px;
+  }
+  .ad-box .ad-sub { font-size: 12px; color: rgba(255,255,255,0.55); margin-bottom: 18px; }
+  .ad-links { display: flex; flex-direction: column; gap: 12px; }
+  .ad-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 16px; border-radius: 12px; text-decoration: none;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #eef2ff;
+    transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .ad-link:hover { transform: translateX(4px); border-color: var(--accent); box-shadow: 0 0 20px rgba(34,211,238,0.25); }
+  .ad-link .al-name { font-size: 15px; font-weight: 600; text-align: left; }
+  .ad-link .al-arrow { color: var(--accent); font-size: 18px; }
+  .ad-note { font-size: 11px; color: rgba(255,255,255,0.5); opacity: .8; margin-top: 14px; line-height: 1.6; }
+
+  /* Social media: keep Follow Us title, icon squares only */
+  .social-box { padding: 18px 16px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .social-box .ad-title { margin-bottom: 0; }
+  .social-grid { display: flex; gap: 12px; justify-content: center; }
+  .social-link { display: flex; text-decoration: none; transition: transform 0.15s; }
+  .social-link:hover { transform: translateY(-3px) scale(1.08); }
+  .social-ico {
+    width: 46px; height: 46px; border-radius: 12px; flex: 0 0 46px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 700; color: #fff;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  }
+
+  /* VPN07 promo block */
+  .vpn-box { padding: 18px 16px; text-align: center; }
+  .vpn-box .vpn-link {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    padding: 14px 16px; border-radius: 14px; text-decoration: none;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .vpn-box .vpn-link:hover { transform: translateY(-2px); border-color: #22d3ee; box-shadow: 0 0 20px rgba(34,211,238,0.25); }
+  .vpn-box .vpn-logo {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(14,165,233,0.35);
+  }
+  .vpn-box .vpn-text {
+    font-size: 22px; font-weight: 800; letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #0ea5e9, #7c3aed);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  @media (max-width: 1080px) {
+    body { overflow: auto; align-items: flex-start; }
+    .layout { flex-direction: column; align-items: center; }
+    .left-col, .right-col { flex: 0 0 auto; width: 100%; max-width: 320px; }
+    .center-topbar { width: var(--canvas-w); }
+  }
+  @media (max-width: 700px) {
+    :root { --canvas-w: 100%; --canvas-h: 480px; }
+    .controls { display: grid; }
+    .topbar .brand { font-size: 24px; }
+    .topbar .brand small { display: block; margin-left: 0; letter-spacing: 3px; }
+    .center-topbar { width: 100%; flex-direction: column; }
+  }
+  /* SEO tag area: visually hidden but kept in DOM (crawler-visible) */
+  .seo-tags {
+    position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden;
+  }
+</style>
+</head>
+<body data-theme="neon">
+<div class="bg-grid"></div>
+
+<!-- Visitor counter bar -->
+<div class="visitor-bar" id="visitorBar">
+  <span class="vb-item"><span class="vb-sq" style="background:var(--accent)"></span> Total Visits <span class="vb-num" id="vbTotal">1</span></span>
+  <span class="vb-item"><span class="vb-sq" style="background:var(--accent-2)"></span> Today <span class="vb-today" id="vbToday">1</span></span>
+  <span class="vb-item"><span class="vb-dot"></span> Online <span class="vb-num" id="vbOnline">1</span></span>
+  <span class="vb-item"><span class="vb-sq" style="background:#4ade80"></span> Your Visits <span class="vb-num" id="vbYou">1</span></span>
+</div>
+
+<!-- Top: centered brand + color switcher below -->
+<div class="topbar">
+  <div class="brand">ROGEDA ISLAND<small>galaxy strike</small></div>
+  <div class="theme-bar">
+    <span class="theme-label">Theme</span>
+    <div class="theme-switcher" id="themeSwitcher">
+      <div class="theme-dot active" data-theme="neon"  style="background:linear-gradient(135deg,#22d3ee,#a855f7)"><span class="td-label">Neon</span></div>
+      <div class="theme-dot" data-theme="sunset" style="background:linear-gradient(135deg,#ff9d5c,#ff5e7e)"><span class="td-label">Sunset</span></div>
+      <div class="theme-dot" data-theme="forest" style="background:linear-gradient(135deg,#4ade80,#facc15)"><span class="td-label">Forest</span></div>
+      <div class="theme-dot" data-theme="arctic" style="background:linear-gradient(135deg,#7dd3fc,#c7d2fe)"><span class="td-label">Arctic</span></div>
+      <div class="theme-dot" data-theme="royal"  style="background:linear-gradient(135deg,#f0abfc,#fbbf24)"><span class="td-label">Royal</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <!-- ===== Left column: Player + Challenge Mode ===== -->
+  <div class="left-col">
+    <div class="panel player-panel">
+      <h3>Player</h3>
+      <div class="player-card">
+        <div class="pc-name" id="playerName">—</div>
+        <div class="pc-country" id="playerCountry">Not registered</div>
+        <div class="pc-score-label">Score</div>
+        <div class="pc-score" id="playerScore">0</div>
+      </div>
+      <div class="ch-badge">Clear 5 sectors, defeat 5 bosses<br>and claim the Rogeda crown.</div>
+    </div>
+
+    <div class="panel challenge-panel">
+      <div class="ch-title">CHALLENGE MODE</div>
+      <div class="ch-sub">Register to join the arena</div>
+
+      <div class="round-score">
+        <div class="rs-label">Score</div>
+        <div class="rs-value" id="challengeScore">0</div>
+      </div>
+
+      <div class="field">
+        <label>Country / Region</label>
+        <select id="countrySelect">
+          <option value="United States">🇺🇸 United States</option>
+          <option value="United Kingdom">🇬🇧 United Kingdom</option>
+          <option value="Canada">🇨🇦 Canada</option>
+          <option value="Australia">🇦🇺 Australia</option>
+          <option value="France">🇫🇷 France</option>
+          <option value="Germany">🇩🇪 Germany</option>
+          <option value="Japan">🇯🇵 Japan</option>
+          <option value="China">🇨🇳 China</option>
+          <option value="Singapore">🇸🇬 Singapore</option>
+          <option value="United Arab Emirates">🇦🇪 UAE</option>
+          <option value="Brazil">🇧🇷 Brazil</option>
+          <option value="Mexico">🇲🇽 Mexico</option>
+          <option value="Other">🌍 Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Nickname</label>
+        <input type="text" id="nicknameInput" maxlength="16" placeholder="Enter your nickname">
+      </div>
+
+      <button class="btn" style="width:100%" id="registerBtn">Enter Challenge</button>
+    </div>
+
+    <!-- Top 10 challengers leaderboard -->
+    <div class="panel leaderboard">
+      <h3>Top Challengers</h3>
+      <ol class="lb-list" id="leaderboardList"></ol>
+    </div>
+  </div>
+
+  <!-- ===== Center column: Score + Armory + Game ===== -->
+  <div class="center-col">
+    <div class="center-topbar">
+      <div class="panel score-panel">
+        <h3>Score</h3>
+        <div class="stat-grid">
+          <div class="stat"><span class="label">Score</span><span class="value" id="score">0</span></div>
+          <div class="stat"><span class="label">Sector</span><span class="value" id="level">1</span></div>
+          <div class="stat"><span class="label">Kills</span><span class="value" id="kills">0</span></div>
+        </div>
+      </div>
+      <div class="panel armory-panel">
+        <h3>Armory</h3>
+        <div class="armory-stat"><span class="a-label">Weapon</span><span class="a-value" id="weaponLv">Lv.1</span></div>
+        <div class="armory-stat"><span class="a-label">Lives</span><span class="a-value lives-hearts" id="lives">❤❤❤</span></div>
+        <div class="armory-stat"><span class="a-label">Shield</span><span class="a-value"><span class="shield-chip off" id="shieldStatus">OFF</span></span></div>
+      </div>
+    </div>
+
+    <div class="game-area">
+      <canvas id="gameCanvas" width="600" height="800"></canvas>
+
+      <div class="overlay" id="startOverlay">
+        <h1>GALAXY STRIKE</h1>
+        <p>Pilot your ship through 5 sectors.<br>Defeat every boss to claim victory.</p>
+        <button class="btn" id="startBtn">Start Game</button>
+        <p style="font-size:12px;opacity:.7">Press Enter to start</p>
+      </div>
+
+      <div class="overlay hidden" id="pauseOverlay">
+        <h1>Paused</h1>
+        <p>Take a break, resume anytime</p>
+        <button class="btn" id="resumeBtn">Resume</button>
+        <p style="font-size:12px;opacity:.7">Press P to resume</p>
+      </div>
+
+      <div class="overlay hidden" id="overOverlay">
+        <h1>Game Over</h1>
+        <p class="sub">Final Score: <span id="finalScore">0</span></p>
+        <p>Reached Sector <span id="finalLevel">1</span> · <span id="finalKills">0</span> enemies destroyed</p>
+        <button class="btn" id="restartBtn">Play Again</button>
+      </div>
+
+      <div class="overlay hidden" id="winOverlay">
+        <h1>VICTORY</h1>
+        <p class="sub">Final Score: <span id="winScore">0</span></p>
+        <p>All 5 bosses destroyed!<br>You rule the galaxy, pilot.</p>
+        <button class="btn" id="winBtn">Play Again</button>
+      </div>
+    </div>
+
+    <div class="controls" id="touchControls">
+      <div class="cbtn" data-key="left">◀</div>
+      <div class="cbtn" data-key="up">▲</div>
+      <div class="cbtn" data-key="right">▶</div>
+      <div class="cbtn" data-key="down">▼</div>
+      <div class="cbtn fire" data-key="fire">FIRE</div>
+    </div>
+  </div>
+
+  <!-- ===== Right column: Controls + Shop + Follow Us ===== -->
+  <div class="right-col">
+    <div class="panel controls-panel">
+      <h3>Controls</h3>
+      <div class="hint-row"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <span class="hk">Move (or mouse)</span></div>
+      <div class="hint-row"><kbd>Space</kbd> <span class="hk">Fire</span></div>
+      <div class="hint-row"><kbd>P</kbd> <span class="hk">Pause</span></div>
+    </div>
+
+    <div class="ad-box">
+      <div class="ad-title">Shop Rogeda Island</div>
+      <div class="ad-sub">Explore our latest collections</div>
+      <div class="ad-links">
+        <a class="ad-link" href="https://www.rogeda.com" target="_blank" rel="noopener">
+          <span class="al-name">Official Website</span>
+          <span class="al-arrow">→</span>
+        </a>
+        <a class="ad-link" href="https://rogeda112233.x.yupoo.com" target="_blank" rel="noopener">
+          <span class="al-name">Yupoo Gallery</span>
+          <span class="al-arrow">→</span>
+        </a>
+        <a class="ad-link" href="https://k.weidian.com/41kXBt4f" target="_blank" rel="noopener">
+          <span class="al-name">Weidian Store</span>
+          <span class="al-arrow">→</span>
+        </a>
+      </div>
+      <div class="ad-note">Rogeda Island — quality gear, fresh drops, worldwide shipping.</div>
+    </div>
+
+    <div class="ad-box social-box">
+      <div class="ad-title">Follow Us</div>
+      <div class="social-grid">
+        <a class="social-link" href="https://www.facebook.com/profile.php?id=100093325331682" target="_blank" rel="noopener" aria-label="Facebook">
+          <span class="social-ico" style="background:#1877F2;display:flex;align-items:center;justify-content:center">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22 12.061C22 6.505 17.523 2 12 2S2 6.505 2 12.061C2 17.011 5.676 21.099 10.438 21.929V14.89H7.898V12.061H10.438V9.936C10.438 7.432 11.93 6.064 14.215 6.064C15.309 6.064 16.453 6.255 16.453 6.255V8.723H15.192C13.95 8.723 13.563 9.504 13.563 10.312V12.061H16.336L15.893 14.89H13.563V21.929C18.324 21.099 22 17.011 22 12.061Z" fill="white"/>
+            </svg>
+          </span>
+        </a>
+        <a class="social-link" href="https://www.tiktok.com/@rogeda112233" target="_blank" rel="noopener" aria-label="TikTok">
+          <span class="social-ico" style="background:#000;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" fill="white"/>
+            </svg>
+          </span>
+        </a>
+        <a class="social-link" href="https://www.instagram.com/arcticfeatherxpress" target="_blank" rel="noopener" aria-label="Instagram">
+          <span class="social-ico" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);display:flex;align-items:center;justify-content:center">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="20" height="20" rx="5" stroke="white" stroke-width="2"/>
+              <circle cx="12" cy="12" r="4.5" stroke="white" stroke-width="2"/>
+              <circle cx="17.5" cy="6.5" r="1.5" fill="white"/>
+            </svg>
+          </span>
+        </a>
+        <a class="social-link" href="https://www.youtube.com/@rogeda77" target="_blank" rel="noopener" aria-label="YouTube">
+          <span class="social-ico" style="background:#FF0000;display:flex;align-items:center;justify-content:center">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="white"/>
+            </svg>
+          </span>
+        </a>
+        <a class="social-link" href="https://api.whatsapp.com/send?phone=+8617688873446" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <span class="social-ico" style="background:#25D366;display:flex;align-items:center;justify-content:center">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C6.48 2 2 6.48 2 12C2 14.17 2.78 16.17 4.1 17.72L2.91 21.28L6.64 20.11C8.14 21.06 10.01 21.64 12 21.64C17.52 21.64 21.99 17.18 21.99 11.66C22 6.48 17.52 2 12 2ZM12 19.95C10.31 19.95 8.73 19.45 7.41 18.57L7.13 18.38L4.65 19.12L5.41 16.75L5.18 16.45C4.26 15.09 3.71 13.42 3.71 11.66C3.71 7.42 7.18 3.95 11.42 3.95C15.66 3.95 19.13 7.42 19.13 11.66C19.14 15.9 15.67 19.37 11.43 19.37L12 19.95Z" fill="white"/>
+              <path d="M9.57 13.66C10.47 14.56 11.53 15.34 12.72 15.72C13.31 15.91 13.75 16.14 14.34 15.85C14.66 15.7 15.05 15.32 15.37 15.02C15.78 14.64 15.91 14.27 15.72 13.77C15.63 13.54 15.46 13.45 15.23 13.35L14.13 12.87C13.88 12.76 13.62 12.65 13.37 12.77C13.17 12.87 13.02 13.12 12.89 13.31C12.79 13.46 12.69 13.63 12.55 13.75C12.39 13.88 12.19 13.94 11.99 13.84C11.19 13.45 10.51 12.9 9.95 12.21C9.75 11.96 9.57 11.7 9.82 11.44C9.95 11.31 10.08 11.18 10.22 11.06C10.46 10.85 10.56 10.63 10.45 10.33C10.2 9.69 9.91 9.06 9.6 8.44C9.49 8.22 9.31 8.1 9.06 8.12C8.84 8.14 8.61 8.18 8.39 8.24C8.02 8.34 7.78 8.6 7.68 8.97C7.44 9.79 7.58 10.6 7.91 11.37C8.26 12.21 8.75 12.98 9.36 13.65L9.57 13.66Z" fill="white"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+    <div class="ad-box vpn-box">
+      <a class="vpn-link" href="https://vpn07.com/index.html#/register?code=cbpn25vZ" target="_blank" rel="noopener" aria-label="VPN07">
+        <span class="vpn-logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="white"/>
+          </svg>
+        </span>
+        <span class="vpn-text">VPN07</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ============ Constants ============
+  const W = 600, H = 800;
+
+  // ============ Canvas ============
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+
+  // ============ Theme piece colors (read CSS vars per theme) ============
+  function themeColor(name) {
+    return getComputedStyle(document.body).getPropertyValue('--c-' + name).trim();
+  }
+
+  // ============ State ============
+  let running = false, paused = false, over = false, win = false;
+  let playerRegistered = false;
+  let level = 1, kills = 0, score = 0;
+  let player, bullets, enemyBullets, enemies, boss, powerups, stars, particles;
+  let gameInterval = null, lastTime = 0, spawnTimer = 0, bossDelay = 0;
+  let levelClearTimer = 0, levelClearText = '';
+  let keys = {};
+  let pointerTarget = null; // {x,y} when mouse/touch following
+
+  // ============ Player setup ============
+  function resetPlayer() {
+    player = {
+      x: W / 2, y: H - 100,
+      w: 42, h: 50,
+      speed: 340,
+      lives: 3,
+      shield: 0,       // ms remaining
+      weaponLv: 1,
+      shootTimer: 0,
+      invuln: 0        // ms remaining
+    };
+  }
+
+  // ============ Boss configurations (5 levels) ============
+  const LEVELS = [
+    { name: 'Subspace Gate', bossName: 'Warden',   bossHp: 20,  bossW: 110, bossH: 90 },
+    { name: 'Nebula Belt',    bossName: 'Baron',    bossHp: 40,  bossW: 130, bossH: 100 },
+    { name: 'Asteroid Field', bossName: 'General',  bossHp: 70,  bossW: 150, bossH: 110 },
+    { name: 'Plasma Core',    bossName: 'Admiral',  bossHp: 110, bossW: 170, bossH: 120 },
+    { name: 'Singularity',    bossName: 'Oblivion', bossHp: 180, bossW: 190, bossH: 130 }
+  ];
+
+  // ============ Game flow ============
+  function startGame() {
+    running = true; paused = false; over = false; win = false;
+    level = 1; kills = 0; score = 0;
+    resetPlayer();
+    bullets = []; enemyBullets = []; enemies = []; boss = null; powerups = []; particles = [];
+    spawnTimer = 0; bossDelay = 0; levelClearTimer = 0;
+    initStars();
+    hideAllOverlays();
+    updateUI();
+    if (gameInterval) { clearInterval(gameInterval); gameInterval = null; }
+    lastTime = performance.now();
+    gameInterval = setInterval(tick, 1000 / 60);
+
+  }
+
+  function initStars() {
+    stars = [];
+    for (let i = 0; i < 90; i++) {
+      stars.push({ x: Math.random() * W, y: Math.random() * H, s: 1 + Math.random() * 2, v: 40 + Math.random() * 80 });
+    }
+  }
+
+  function tick() {
+    if (!running) return;
+    const now = performance.now();
+    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+    if (!paused) update(dt);
+    render();
+  }
+
+  function hideAllOverlays() {
+    ['startOverlay','pauseOverlay','overOverlay','winOverlay'].forEach(id =>
+      document.getElementById(id).classList.add('hidden'));
+  }
+
+  // ============ Update ============
+  function update(dt) {
+    // scrolling stars always animate
+    for (const s of stars) {
+      s.y += s.v * dt;
+      if (s.y > H) { s.y = -5; s.x = Math.random() * W; }
+    }
+
+    updatePlayer(dt);
+    updateShooting(dt);
+    updateBullets(dt);
+    updateEnemies(dt);
+    updateBoss(dt);
+    updatePowerups(dt);
+    updateEffects(dt);
+    checkCollisions();
+
+    // boss delay / level clear transition
+    if (levelClearTimer > 0) {
+      levelClearTimer -= dt;
+      if (levelClearTimer <= 0) {
+        nextLevel();
+      }
+      return;
+    }
+
+    // spawn regular enemies (only when no boss present)
+    if (!boss) {
+      spawnTimer -= dt;
+      if (spawnTimer <= 0) {
+        spawnEnemy();
+        spawnTimer = spawnInterval(level);
+      }
+    }
+  }
+
+  // ============ Player movement ============
+  function updatePlayer(dt) {
+    if (player.invuln > 0) player.invuln -= dt * 1000;
+    if (player.shield > 0) player.shield -= dt * 1000;
+    if (player.shield <= 0) player.shield = 0;
+
+    let dx = 0, dy = 0;
+    if (keys['left'] || keys['a']) dx -= 1;
+    if (keys['right'] || keys['d']) dx += 1;
+    if (keys['up'] || keys['w']) dy -= 1;
+    if (keys['down'] || keys['s']) dy += 1;
+
+    if (dx !== 0 || dy !== 0) {
+      const len = Math.hypot(dx, dy);
+      player.x += (dx / len) * player.speed * dt;
+      player.y += (dy / len) * player.speed * dt;
+    } else if (pointerTarget) {
+      // follow mouse/touch smoothly
+      const nx = pointerTarget.x - player.x;
+      const ny = pointerTarget.y - player.y;
+      const dist = Math.hypot(nx, ny);
+      if (dist > 2) {
+        const step = Math.min(player.speed * dt, dist);
+        player.x += (nx / dist) * step;
+        player.y += (ny / dist) * step;
+      }
+    }
+
+    // clamp to canvas
+    player.x = Math.max(player.w / 2 + 4, Math.min(W - player.w / 2 - 4, player.x));
+    player.y = Math.max(player.h / 2 + 4, Math.min(H - player.h / 2 - 4, player.y));
+  }
+
+  // ============ Shooting ============
+  function updateShooting(dt) {
+    player.shootTimer -= dt;
+    if ((keys['space'] || keys['fire']) && player.shootTimer <= 0) {
+      shoot();
+      player.shootTimer = shootInterval(player.weaponLv);
+    }
+  }
+
+  function shoot() {
+    const p = player;
+    const bSpeed = 480;
+    const c = themeColor('bullet');
+    if (p.weaponLv === 1) {
+      bullets.push({ x: p.x, y: p.y - p.h / 2, vx: 0, vy: -bSpeed, r: 5, dmg: 1, color: c });
+    } else if (p.weaponLv === 2) {
+      bullets.push({ x: p.x - 9, y: p.y - p.h / 2, vx: 0, vy: -bSpeed, r: 5, dmg: 1, color: c });
+      bullets.push({ x: p.x + 9, y: p.y - p.h / 2, vx: 0, vy: -bSpeed, r: 5, dmg: 1, color: c });
+    } else if (p.weaponLv === 3) {
+      bullets.push({ x: p.x, y: p.y - p.h / 2, vx: 0, vy: -bSpeed, r: 6, dmg: 2, color: c });
+      bullets.push({ x: p.x - 12, y: p.y - p.h / 2 + 4, vx: -40, vy: -bSpeed, r: 5, dmg: 1, color: c });
+      bullets.push({ x: p.x + 12, y: p.y - p.h / 2 + 4, vx: 40, vy: -bSpeed, r: 5, dmg: 1, color: c });
+    } else {
+      bullets.push({ x: p.x, y: p.y - p.h / 2, vx: 0, vy: -bSpeed, r: 6, dmg: 2, color: c });
+      bullets.push({ x: p.x - 12, y: p.y - p.h / 2 + 4, vx: -50, vy: -bSpeed, r: 5, dmg: 1, color: c });
+      bullets.push({ x: p.x + 12, y: p.y - p.h / 2 + 4, vx: 50, vy: -bSpeed, r: 5, dmg: 1, color: c });
+      bullets.push({ x: p.x - 22, y: p.y - p.h / 2 + 10, vx: -120, vy: -bSpeed * 0.9, r: 4, dmg: 1, color: c });
+      bullets.push({ x: p.x + 22, y: p.y - p.h / 2 + 10, vx: 120, vy: -bSpeed * 0.9, r: 4, dmg: 1, color: c });
+    }
+  }
+
+  function shootInterval(lv) { return lv === 1 ? 0.28 : lv === 2 ? 0.24 : lv === 3 ? 0.2 : 0.17; }
+
+  // ============ Bullets ============
+  function updateBullets(dt) {
+    for (let i = bullets.length - 1; i >= 0; i--) {
+      const b = bullets[i];
+      b.x += b.vx * dt; b.y += b.vy * dt;
+      if (b.y < -20 || b.y > H + 20 || b.x < -20 || b.x > W + 20) bullets.splice(i, 1);
+    }
+    for (let i = enemyBullets.length - 1; i >= 0; i--) {
+      const b = enemyBullets[i];
+      b.x += b.vx * dt; b.y += b.vy * dt;
+      if (b.y < -20 || b.y > H + 20 || b.x < -20 || b.x > W + 20) enemyBullets.splice(i, 1);
+    }
+  }
+
+  // ============ Enemies ============
+  function spawnInterval(lv) {
+    return Math.max(0.6, 1.1 - lv * 0.1);
+  }
+
+  function enemyConfig(lv) {
+    // returns {w,h,hp,speed,score,shootCd,fire,type}
+    const cfg = [
+      { w: 40, h: 40, hp: 2, speed: 60,  score: 100,  shootCd: 0,    fire: false, type: 'drone' },
+      { w: 46, h: 44, hp: 3, speed: 80,  score: 150,  shootCd: 1.6,  fire: true,  type: 'raider' },
+      { w: 52, h: 48, hp: 4, speed: 95,  score: 200,  shootCd: 1.4,  fire: true,  type: 'bomber' },
+      { w: 56, h: 50, hp: 5, speed: 110, score: 260,  shootCd: 1.2,  fire: true,  type: 'destroyer' },
+      { w: 60, h: 54, hp: 6, speed: 130, score: 320,  shootCd: 1.0,  fire: true,  type: 'phantom' }
+    ];
+    const base = cfg[lv - 1];
+    return { ...base, hp: base.hp + (lv - 1) };
+  }
+
+  function spawnEnemy() {
+    const cfg = enemyConfig(level);
+    enemies.push({
+      x: 40 + Math.random() * (W - 80),
+      y: -50,
+      w: cfg.w, h: cfg.h, hp: cfg.hp, maxHp: cfg.hp,
+      speed: cfg.speed, score: cfg.score,
+      shootCd: cfg.shootCd * (0.6 + Math.random() * 0.8),
+      fire: cfg.fire, type: cfg.type,
+      phase: Math.random() * Math.PI * 2,
+      t: 0
+    });
+  }
+
+  function updateEnemies(dt) {
+    for (let i = enemies.length - 1; i >= 0; i--) {
+      const e = enemies[i];
+      e.t += dt;
+      e.y += e.speed * dt;
+      // lateral weave for types after drone
+      if (e.type !== 'drone') {
+        e.x += Math.sin(e.t * 2 + e.phase) * 30 * dt;
+      }
+      // enemy shooting
+      if (e.fire && e.shootCd !== 0) {
+        e.shootCd -= dt;
+        if (e.shootCd <= 0) {
+          enemyFire(e);
+          e.shootCd = (1.0 + Math.random() * 1.2) * (1 - level * 0.06);
+        }
+      }
+      if (e.y > H + 60) { enemies.splice(i, 1); continue; }
+    }
+  }
+
+  function enemyFire(e) {
+    const ec = themeColor('enemy-bullet');
+    const targetX = player.x, targetY = player.y;
+    const dx = targetX - e.x, dy = targetY - e.y;
+    const len = Math.hypot(dx, dy) || 1;
+    const speed = 170 + level * 18;
+    const baseVx = (dx / len) * speed, baseVy = (dy / len) * speed;
+    if (e.type === 'raider' || e.type === 'drone') {
+      enemyBullets.push({ x: e.x, y: e.y + e.h / 2, vx: baseVx, vy: baseVy, r: 5, color: ec });
+    } else if (e.type === 'bomber' || e.type === 'destroyer') {
+      enemyBullets.push({ x: e.x, y: e.y + e.h / 2, vx: baseVx, vy: baseVy, r: 5, color: ec });
+      enemyBullets.push({ x: e.x - 12, y: e.y + e.h / 2, vx: baseVx - 60, vy: baseVy, r: 4, color: ec });
+      enemyBullets.push({ x: e.x + 12, y: e.y + e.h / 2, vx: baseVx + 60, vy: baseVy, r: 4, color: ec });
+    } else {
+      // phantom: 3 aimed shots
+      for (let a = -1; a <= 1; a++) {
+        enemyBullets.push({ x: e.x, y: e.y + e.h / 2, vx: baseVx + a * 80, vy: baseVy, r: 4, color: ec });
+      }
+    }
+  }
+
+  // ============ Boss ============
+  function spawnBoss() {
+    const L = LEVELS[level - 1];
+    boss = {
+      x: W / 2, y: -L.bossH - 20,
+      w: L.bossW, h: L.bossH,
+      hp: L.bossHp, maxHp: L.bossHp,
+      name: L.bossName, sector: L.name,
+      enterSpeed: 50,
+      shootCd: 0,
+      phase: 0,
+      t: 0,
+      targetY: 120
+    };
+  }
+
+  function updateBoss(dt) {
+    if (!boss) return;
+    const b = boss;
+    b.t += dt;
+    // entrance: descend to targetY
+    if (b.y < b.targetY) {
+      b.y += b.enterSpeed * dt;
+      if (b.y >= b.targetY) b.y = b.targetY;
+      return;
+    }
+    // subtle horizontal sway
+    b.x = W / 2 + Math.sin(b.t * 0.8) * 60;
+
+    b.shootCd -= dt;
+    if (b.shootCd <= 0) {
+      bossAttack(b);
+      b.shootCd = bossFireInterval(level, b.phase);
+    }
+  }
+
+  function bossFireInterval(lv, phase) {
+    const base = [2.2, 1.9, 1.6, 1.3, 1.1][lv - 1];
+    return Math.max(0.6, base - phase * 0.2);
+  }
+
+  function bossAttack(b) {
+    const ec = themeColor('enemy-bullet');
+    const cx = b.x, cy = b.y + b.h / 2;
+    const speed = 170 + level * 22;
+    const lv = level;
+
+    if (lv === 1) {
+      // straight single shot aimed
+      const dx = player.x - cx, dy = player.y - cy, len = Math.hypot(dx, dy) || 1;
+      enemyBullets.push({ x: cx, y: cy, vx: dx / len * speed, vy: dy / len * speed, r: 6, color: ec });
+    } else if (lv === 2) {
+      // 3-shot burst
+      const dx = player.x - cx, dy = player.y - cy, len = Math.hypot(dx, dy) || 1;
+      for (let a = -1; a <= 1; a++) {
+        enemyBullets.push({ x: cx, y: cy, vx: (dx / len) * speed + a * 110, vy: (dy / len) * speed, r: 5, color: ec });
+      }
+    } else if (lv === 3) {
+      // fan of 5
+      for (let a = -2; a <= 2; a++) {
+        const ang = Math.PI / 2 + a * 0.25;
+        enemyBullets.push({ x: cx, y: cy, vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed, r: 5, color: ec });
+      }
+    } else if (lv === 4) {
+      // ring of 8
+      const count = 8;
+      const baseAng = b.t * 0.6;
+      for (let i = 0; i < count; i++) {
+        const ang = baseAng + (i / count) * Math.PI * 2;
+        enemyBullets.push({ x: cx, y: cy, vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed, r: 5, color: ec });
+      }
+    } else {
+      // final: double ring + fan + charge (phase-based)
+      b.phase++;
+      const count = 10 + Math.min(8, b.phase);
+      const baseAng = b.t * 0.9;
+      for (let i = 0; i < count; i++) {
+        const ang = baseAng + (i / count) * Math.PI * 2;
+        enemyBullets.push({ x: cx, y: cy, vx: Math.cos(ang) * speed * 0.9, vy: Math.sin(ang) * speed * 0.9, r: 5, color: ec });
+      }
+      if (b.phase % 2 === 0) {
+        for (let a = -2; a <= 2; a++) {
+          const ang = Math.PI / 2 + a * 0.3;
+          enemyBullets.push({ x: cx, y: cy, vx: Math.cos(ang) * speed * 1.1, vy: Math.sin(ang) * speed * 1.1, r: 4, color: ec });
+        }
+      }
+    }
+  }
+
+  // ============ Powerups ============
+  function spawnPowerup(x, y) {
+    const roll = Math.random();
+    let type = 'weapon';
+    if (roll < 0.25) type = 'heal';
+    else if (roll < 0.45) type = 'shield';
+    powerups.push({ x, y, type, vy: 90, r: 12 });
+  }
+
+  function updatePowerups(dt) {
+    for (let i = powerups.length - 1; i >= 0; i--) {
+      const p = powerups[i];
+      p.y += p.vy * dt;
+      if (p.y > H + 20) powerups.splice(i, 1);
+    }
+  }
+
+  // ============ Effects (simple particles for explosions) ============
+  function addBurst(x, y, color, n) {
+    for (let i = 0; i < n; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const sp = 60 + Math.random() * 140;
+      particles.push({ x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, life: 0.4 + Math.random() * 0.4, max: 0.8, color, r: 2 + Math.random() * 3 });
+    }
+  }
+  function updateEffects(dt) {
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      p.life -= dt;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+  }
+
+  // ============ Collisions ============
+  function checkCollisions() {
+    // player bullets vs enemies
+    for (let bi = bullets.length - 1; bi >= 0; bi--) {
+      const b = bullets[bi];
+      // vs enemies
+      for (let ei = enemies.length - 1; ei >= 0; ei--) {
+        const e = enemies[ei];
+        if (rectHit(b, e)) {
+          e.hp -= b.dmg;
+          bullets.splice(bi, 1);
+          if (e.hp <= 0) {
+            enemyDie(e);
+            enemies.splice(ei, 1);
+          }
+          break;
+        }
+      }
+      if (bi >= bullets.length) continue;
+      // vs boss
+      if (boss && rectHit(b, boss)) {
+        boss.hp -= b.dmg;
+        bullets.splice(bi, 1);
+        if (boss.hp <= 0) {
+          bossDie();
+        }
+      }
+    }
+
+    // enemies vs player
+    for (let ei = enemies.length - 1; ei >= 0; ei--) {
+      if (player.invuln > 0) break;
+      const e = enemies[ei];
+      if (circleRectHit(e, player)) {
+        enemies.splice(ei, 1);
+        addBurst(e.x, e.y, themeColor('enemy'), 10);
+        playerHit();
+      }
+    }
+
+    // enemy bullets vs player
+    for (let bi = enemyBullets.length - 1; bi >= 0; bi--) {
+      if (player.invuln > 0) break;
+      const b = enemyBullets[bi];
+      if (Math.hypot(b.x - player.x, b.y - player.y) < (b.r + player.w / 2)) {
+        enemyBullets.splice(bi, 1);
+        playerHit();
+      }
+    }
+
+    // powerups vs player
+    for (let pi = powerups.length - 1; pi >= 0; pi--) {
+      const p = powerups[pi];
+      if (Math.hypot(p.x - player.x, p.y - player.y) < (p.r + player.w / 2)) {
+        applyPowerup(p.type);
+        powerups.splice(pi, 1);
+      }
+    }
+  }
+
+  function rectHit(b, e) {
+    return b.x > e.x - e.w / 2 && b.x < e.x + e.w / 2 &&
+           b.y > e.y - e.h / 2 && b.y < e.y + e.h / 2;
+  }
+  function circleRectHit(e, p) {
+    const ex = Math.max(e.x - e.w / 2, Math.min(p.x, e.x + e.w / 2));
+    const ey = Math.max(e.y - e.h / 2, Math.min(p.y, e.y + e.h / 2));
+    return Math.hypot(ex - p.x, ey - p.y) < p.w / 2;
+  }
+
+  function playerHit() {
+    if (player.invuln > 0 || !running) return;
+    if (player.shield > 0) {
+      player.shield = 0;
+      player.invuln = 1000;
+      addBurst(player.x, player.y, themeColor('shield'), 14);
+      updateUI();
+      return;
+    }
+    player.lives--;
+    player.invuln = 1200;
+    addBurst(player.x, player.y, themeColor('player'), 12);
+    if (player.lives <= 0) {
+      gameOver();
+    } else {
+      updateUI();
+    }
+  }
+
+  function enemyDie(e) {
+    score += e.score * level;
+    kills++;
+    addBurst(e.x, e.y, themeColor('enemy'), 12);
+    if (Math.random() < 0.15) spawnPowerup(e.x, e.y);
+    updateUI();
+  }
+
+  function bossDie() {
+    score += 1000 * level;
+    addBurst(boss.x, boss.y, themeColor('boss'), 40);
+    const bn = boss.name;
+    boss = null;
+    // clear remaining enemy bullets for a breather
+    enemyBullets = [];
+    levelClearText = 'SECTOR CLEAR!';
+    levelClearTimer = 1.6;
+    updateUI();
+  }
+
+  function applyPowerup(type) {
+    if (type === 'weapon' && player.weaponLv < 4) {
+      player.weaponLv++;
+    } else if (type === 'weapon') {
+      score += 500;
+    } else if (type === 'heal') {
+      player.lives = Math.min(5, player.lives + 1);
+    } else if (type === 'shield') {
+      player.shield = 8000;
+    }
+    updateUI();
+  }
+
+  function nextLevel() {
+    level++;
+    levelClearText = '';
+    if (level > 5) {
+      winGame();
+      return;
+    }
+    spawnTimer = 1.2;
+    enemies = [];
+  }
+
+  // ============ End states ============
+  function gameOver() {
+    running = false; over = true;
+    if (gameInterval) { clearInterval(gameInterval); gameInterval = null; }
+
+    document.getElementById('finalScore').textContent = score;
+    document.getElementById('finalLevel').textContent = level;
+    document.getElementById('finalKills').textContent = kills;
+    document.getElementById('overOverlay').classList.remove('hidden');
+  }
+
+  function winGame() {
+    running = false; win = true;
+    if (gameInterval) { clearInterval(gameInterval); gameInterval = null; }
+
+    document.getElementById('winScore').textContent = score;
+    document.getElementById('winOverlay').classList.remove('hidden');
+  }
+
+  function pauseGame() {
+    if (!running || over || win) return;
+    paused = !paused;
+    document.getElementById('pauseOverlay').classList.toggle('hidden', !paused);
+  }
+
+  // ============ UI ============
+  function updateUI() {
+    document.getElementById('score').textContent = score;
+    document.getElementById('level').textContent = level;
+    document.getElementById('kills').textContent = kills;
+    document.getElementById('weaponLv').textContent = 'Lv.' + player.weaponLv;
+    document.getElementById('lives').textContent = '❤'.repeat(Math.max(0, player.lives));
+    const shieldEl = document.getElementById('shieldStatus');
+    shieldEl.textContent = player.shield > 0 ? 'ON' : 'OFF';
+    shieldEl.classList.toggle('off', player.shield <= 0);
+    document.getElementById('playerScore').textContent = score;
+    document.getElementById('challengeScore').textContent = score;
+  }
+
+  // ============ Rendering ============
+  function drawShip(x, y, w, h, color, glow) {
+    ctx.save();
+    ctx.translate(x, y);
+    // body
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, -h / 2);
+    ctx.lineTo(w / 2, h / 2);
+    ctx.lineTo(0, h / 2 - 8);
+    ctx.lineTo(-w / 2, h / 2);
+    ctx.closePath();
+    ctx.fill();
+    // wing highlights
+    ctx.fillStyle = 'rgba(255,255,255,0.25)';
+    ctx.beginPath();
+    ctx.moveTo(0, -h / 2 + 8);
+    ctx.lineTo(w / 4, h / 2 - 6);
+    ctx.lineTo(0, h / 2 - 12);
+    ctx.closePath();
+    ctx.fill();
+    // cockpit glow
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.beginPath();
+    ctx.arc(0, -h / 2 + 10, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    if (glow) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = color;
+      ctx.globalAlpha = 0.18;
+      ctx.beginPath();
+      ctx.ellipse(x, y, w, h, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function drawEnemy(e) {
+    const c = themeColor('enemy');
+    ctx.save();
+    ctx.translate(e.x, e.y);
+    // enemy body (inverted triangle-ish)
+    ctx.fillStyle = c;
+    ctx.beginPath();
+    ctx.moveTo(0, e.h / 2);
+    ctx.lineTo(e.w / 2, -e.h / 2);
+    ctx.lineTo(-e.w / 2, -e.h / 2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.25)';
+    ctx.beginPath();
+    ctx.moveTo(0, e.h / 2 - 6);
+    ctx.lineTo(e.w / 4, -e.h / 2 + 8);
+    ctx.lineTo(-e.w / 4, -e.h / 2 + 8);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawBoss(b) {
+    const c = themeColor('boss');
+    ctx.save();
+    ctx.translate(b.x, b.y);
+    // big boss shape
+    ctx.fillStyle = c;
+    ctx.beginPath();
+    ctx.moveTo(0, -b.h / 2);
+    ctx.lineTo(b.w / 2, 0);
+    ctx.lineTo(b.w / 2 - 8, b.h / 2);
+    ctx.lineTo(-b.w / 2 + 8, b.h / 2);
+    ctx.lineTo(-b.w / 2, 0);
+    ctx.closePath();
+    ctx.fill();
+    // core
+    ctx.fillStyle = 'rgba(255,255,255,0.35)';
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.min(b.w, b.h) * 0.16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, W, H);
+    // background
+    ctx.fillStyle = '#05060f';
+    ctx.fillRect(0, 0, W, H);
+
+    // stars
+    for (const s of stars) {
+      ctx.fillStyle = 'rgba(255,255,255,' + (0.3 + s.s * 0.2) + ')';
+      ctx.fillRect(s.x, s.y, s.s, s.s);
+    }
+
+    // powerups
+    for (const p of powerups) {
+      const pc = themeColor(p.type === 'weapon' ? 'power' : p.type === 'shield' ? 'shield' : 'bullet');
+      ctx.fillStyle = pc;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#0b0a1a';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(p.type === 'weapon' ? 'W' : p.type === 'shield' ? 'S' : 'H', p.x, p.y + 1);
+    }
+
+    // enemy bullets
+    for (const b of enemyBullets) {
+      ctx.fillStyle = b.color;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // enemies
+    for (const e of enemies) drawEnemy(e);
+
+    // boss
+    if (boss) drawBoss(boss);
+
+    // player bullets
+    for (const b of bullets) {
+      ctx.fillStyle = b.color;
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.rotate(Math.atan2(b.vy, b.vx) + Math.PI / 2);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 3, b.r + 3, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // particles
+    for (const p of particles) {
+      ctx.globalAlpha = Math.max(0, p.life / p.max);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // player (blink during invuln)
+    if (running && player.invuln > 0 && Math.floor(player.invuln / 120) % 2 === 0) {
+      // blink off
+    } else if (running) {
+      drawShip(player.x, player.y, player.w, player.h, themeColor('player'), true);
+    }
+
+    // boss HP bar
+    if (boss) {
+      const bw = W * 0.8;
+      const bx = (W - bw) / 2, by = 24;
+      ctx.fillStyle = 'rgba(255,255,255,0.1)';
+      ctx.fillRect(bx, by, bw, 10);
+      const pct = Math.max(0, boss.hp / boss.maxHp);
+      ctx.fillStyle = themeColor('boss');
+      ctx.fillRect(bx, by, bw * pct, 10);
+      ctx.fillStyle = '#eef2ff';
+      ctx.font = 'bold 14px sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      ctx.fillText(boss.name + ' · ' + boss.sector, W / 2, by + 14);
+    }
+
+    // shield ring around player
+    if (running && player.shield > 0) {
+      ctx.save();
+      ctx.strokeStyle = themeColor('shield');
+      ctx.globalAlpha = 0.6 + Math.sin(performance.now() / 200) * 0.2;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(player.x, player.y, player.w * 0.9, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // level clear text
+    if (levelClearTimer > 0) {
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 44px sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.shadowColor = themeColor('accent');
+      ctx.shadowBlur = 20;
+      ctx.fillText(levelClearText, W / 2, H / 2);
+      ctx.shadowBlur = 0;
+    }
+  }
+
+  // ============ Challenge registration ============
+  function registerPlayer() {
+    const country = document.getElementById('countrySelect').value;
+    const nick = document.getElementById('nicknameInput').value.trim();
+    if (!nick) {
+      document.getElementById('nicknameInput').focus();
+      return;
+    }
+    playerRegistered = true;
+    document.getElementById('playerName').textContent = nick;
+    document.getElementById('playerCountry').textContent = country;
+    document.getElementById('registerBtn').textContent = '✓ Registered';
+    document.getElementById('registerBtn').disabled = true;
+    if (!running) startGame();
+  }
+
+  // ============ Theme switching ============
+  function setTheme(name) {
+    document.body.setAttribute('data-theme', name);
+    document.querySelectorAll('.theme-dot').forEach(d => {
+      d.classList.toggle('active', d.dataset.theme === name);
+    });
+  }
+  document.getElementById('themeSwitcher').addEventListener('click', (e) => {
+    const dot = e.target.closest('.theme-dot');
+    if (dot) setTheme(dot.dataset.theme);
+  });
+
+  // ============ Visitor counter (persisted in localStorage) ============
+  (function initVisitor() {
+    const K = 'rogeda_galaxy_visitor';
+    var data;
+    try {
+      data = JSON.parse(localStorage.getItem(K)) || null;
+    } catch (e) { data = null; }
+    var now = new Date();
+    var todayKey = now.toISOString().slice(0, 10);
+    if (!data) {
+      data = { total: 0, first: now.getTime(), days: {} };
+    }
+    data.total = (data.total || 0) + 1;
+    data.days = data.days || {};
+    if (!data.days[todayKey]) data.days[todayKey] = 0;
+    data.days[todayKey] += 1;
+    data.last = now.getTime();
+    try { localStorage.setItem(K, JSON.stringify(data)); } catch (e) {}
+
+    // Running 7-day daily visits (from the persisted record of this browser)
+    var weekCount = 0;
+    for (var d = 0; d < 7; d++) {
+      var key = new Date(now.getTime() - d * 86400000).toISOString().slice(0, 10);
+      if (data.days[key]) weekCount += data.days[key];
+    }
+    // Today = visits recorded today by this browser
+    var todayCount = data.days[todayKey] || 1;
+    // Estimated live visitors (client-side approximation)
+    var online = Math.max(1, Math.round(weekCount * 0.6) + (data.total % 7));
+
+    function setText(id, v) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = v;
+    }
+    setText('vbTotal', data.total);
+    setText('vbToday', todayCount);
+    setText('vbOnline', online);
+    setText('vbYou', todayCount);
+    // Refresh the "online" figure periodically for a live feel
+    setInterval(function () {
+      var o = Math.max(1, Math.round(weekCount * 0.6) + ((data.total + Math.floor(Math.random() * 3)) % 7));
+      var el = document.getElementById('vbOnline');
+      if (el) el.textContent = o;
+    }, 4000);
+  })();
+
+  // ============ Input (WASD/arrows move, mouse follows, Space fire, P pause) ============
+  function keyCode(name) {
+    if (name === 'left') keys['left'] = true;
+    if (name === 'right') keys['right'] = true;
+    if (name === 'up') keys['up'] = true;
+    if (name === 'down') keys['down'] = true;
+  }
+  function keyCodeUp(name) {
+    if (name === 'left') keys['left'] = false;
+    if (name === 'right') keys['right'] = false;
+    if (name === 'up') keys['up'] = false;
+    if (name === 'down') keys['down'] = false;
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    const k = e.key;
+    const dir = { ArrowLeft:'left', ArrowRight:'right', ArrowUp:'up', ArrowDown:'down',
+                  a:'left', A:'left', d:'right', D:'right', w:'up', W:'up', s:'down', S:'down' };
+    if (dir[k]) { e.preventDefault(); keys[dir[k]] = true; return; }
+    if (k === ' ' || k === 'Spacebar') { e.preventDefault(); keys['space'] = true; return; }
+
+    if (k === 'Enter') {
+      e.preventDefault();
+      const soHidden = document.getElementById('startOverlay').classList.contains('hidden');
+      if (!running || !soHidden) { startGame(); return; }
+      if (over) { startGame(); return; }
+      if (win) { startGame(); return; }
+      return;
+    }
+    if (k === 'p' || k === 'P') { if (running) pauseGame(); return; }
+  });
+
+  document.addEventListener('keyup', (e) => {
+    const dir = { ArrowLeft:'left', ArrowRight:'right', ArrowUp:'up', ArrowDown:'down',
+                  a:'left', A:'left', d:'right', D:'right', w:'up', W:'up', s:'down', S:'down' };
+    if (dir[e.key]) { keys[dir[e.key]] = false; return; }
+    if (e.key === ' ' || e.key === 'Spacebar') { keys['space'] = false; return; }
+  });
+
+  // ============ Pointer / touch following ============
+  function canvasPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = W / rect.width, scaleY = H / rect.height;
+    return { x: (e.clientX - rect.left) * scaleX, y: (e.clientY - rect.top) * scaleY };
+  }
+  canvas.addEventListener('pointerdown', (e) => {
+    pointerTarget = canvasPos(e);
+    keys['fire'] = true;
+    canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (e.buttons > 0) pointerTarget = canvasPos(e);
+    // also allow hover to position even without press for desktop
+    if (!keys['space'] && !keys['fire']) pointerTarget = canvasPos(e);
+  });
+  canvas.addEventListener('pointerup', (e) => {
+    keys['fire'] = false;
+  });
+  canvas.addEventListener('pointerleave', () => { /* keep last target */ });
+
+  // Touch buttons
+  document.querySelectorAll('.cbtn').forEach(btn => {
+    const k = btn.dataset.key;
+    const down = (e) => { e.preventDefault(); if (k === 'fire') keys['fire'] = true; else keys[k] = true; };
+    const up = (e) => { e.preventDefault(); if (k === 'fire') keys['fire'] = false; else keys[k] = false; };
+    btn.addEventListener('pointerdown', down);
+    btn.addEventListener('pointerup', up);
+    btn.addEventListener('pointerleave', up);
+    // fallback for browsers without pointer events
+    btn.addEventListener('touchstart', down, { passive: false });
+    btn.addEventListener('touchend', up);
+    btn.addEventListener('mousedown', down);
+    btn.addEventListener('mouseup', up);
+  });
+
+  // ============ Buttons ============
+  document.getElementById('startBtn').addEventListener('click', startGame);
+  document.getElementById('restartBtn').addEventListener('click', startGame);
+  document.getElementById('winBtn').addEventListener('click', startGame);
+  document.getElementById('resumeBtn').addEventListener('click', () => pauseGame());
+  document.getElementById('registerBtn').addEventListener('click', registerPlayer);
+
+  // ============ Top 10 leaderboard ============
+  const LB_COUNTRIES = [
+    ['🇺🇸', 'United States'], ['🇬🇧', 'United Kingdom'], ['🇨🇦', 'Canada'],
+    ['🇦🇺', 'Australia'], ['🇫🇷', 'France'], ['🇩🇪', 'Germany'],
+    ['🇯🇵', 'Japan'], ['🇨🇳', 'China'], ['🇸🇬', 'Singapore'],
+    ['🇧🇷', 'Brazil'], ['🇲🇽', 'Mexico'], ['🇦🇪', 'UAE']
+  ];
+  const LB_NAMES = [
+    'SkyAce', 'NovaShot', 'StarWing', 'AcePilot', 'BoltRun',
+    'GhostGunner', 'PlasmaPete', 'WingKing', 'DashAce', 'LaserLord',
+    'CometKid', 'FalconFly', 'TurboTitan', 'NebulaNinja', 'BlitzBolt',
+    'RaptorRider', 'VortexVic', 'PulsePilot', 'ZodiacZed', 'GlideMaster',
+    'JetJaguar', 'MeteorMike', 'PhoenixFly', 'ViperVance'
+  ];
+  function buildLeaderboard() {
+    const used = new Set();
+    const players = [];
+    while (players.length < 10) {
+      const n = LB_NAMES[Math.floor(Math.random() * LB_NAMES.length)];
+      if (used.has(n)) continue;
+      used.add(n);
+      const [flag, country] = LB_COUNTRIES[Math.floor(Math.random() * LB_COUNTRIES.length)];
+      const score = 1200 + Math.floor(Math.random() * 80000);
+      players.push({ flag, country, name: n, score });
+    }
+    players.sort((a, b) => b.score - a.score);
+    const TROPHIES = ['🏆', '🥈', '🥉'];
+    const list = document.getElementById('leaderboardList');
+    list.innerHTML = players.map((p, i) =>
+      '<li class="lb-item">' +
+        '<span class="lb-rank">' + (i < 3 ? '<span class="trophy">' + TROPHIES[i] + '</span>' : (i + 1)) + '</span>' +
+        '<span class="lb-country">' + p.flag + '</span>' +
+        '<span class="lb-name">' + p.name + '</span>' +
+        '<span class="lb-score">' + p.score.toLocaleString() + '</span>' +
+      '</li>'
+    ).join('');
+  }
+  buildLeaderboard();
+
+  // ============ Initial draw ============
+  resetPlayer();
+  bullets = []; enemyBullets = []; enemies = []; boss = null; powerups = []; particles = [];
+  initStars();
+  updateUI();
+
+  // menu idle animation (stars drift) using setInterval so it runs in headless too
+  lastTime = performance.now();
+  setInterval(function() {
+    if (running) return;
+    const now = performance.now();
+    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+    for (const s of stars) {
+      s.y += s.v * dt;
+      if (s.y > H) { s.y = -5; s.x = Math.random() * W; }
+    }
+    render();
+  }, 1000 / 60);
+})();
+</script>
+
+<!-- ===== Hidden SEO tags (keywords visible to crawlers, hidden from users) ===== -->
+<noscript>
+  <div class="seo-tags">
+    <p>Rogeda Island tags: #ROGEDA #Figure #FunkoPop #belt #Sock #crocs #UGG #bearbrick #kaws #toys #hypebeast #streetwear #fashion #accessories #collectibles #collection #instock #newarrival #fastshipping #worldwide #dropshipping #trendy #trending #viral #gift #hobby #limitededition #luxury #streetfashion #sneakerhead #toycollector #toyphotography #ootd #style #musthave #bestquality #affordable #bulkorder #ecommerce #smallbusiness #arttoy #vinyltoy #minifigure #hype #rarecollectibles #exclusive #hotitems #freeshipping #quickdelivery #trustedseller #topsupplier #fashionaccessories #casualstyle #streetstyle #urbanfashion #toycommunity #collector #giftidea #dailywear #footwear #apparel #homedecor #toyart #limitedstock #popculture #designertoy #reseller #globalshipping #qualitygoods #hottoys #collectiontoy #hypegoods #urbanstyle #rarefinds #premium #authentic #instafashion #toylover #collectors #hypebrand #streetstylefashion #casualwear #winterfashion #summervibes #dailyfashion #shoelover #accessory #outfitoftheday #lookoftheday #fashionblogger #toystagram #kawsart #bearbrickcollection #funkopopcommunity #popvinyl #artfigure #wholesaler #overseas #newdrop #latesttrends #fashionfinds #hypecollection #urbanwear #streetfashionstyle #casualoutfit #footwearfashion #sockstyle #beltfashion #uggs #crocslover #limitedpieces #rarecollaboration #exclusivedrop #hypefeet #fashiondaily #styleinspo #trendyoutfit #affordablefashion #premiumquality #bestseller #shoppingonline #trendalert #instagood #explorepage #fyp #toyforlife #collectorlife #hobbylife #arttoycollector #vinylart #popculturetoys #designercollectibles #hypeclothing #streetweardaily #hypeworldwide #sneakercommunity #sneakercollector #designersocks #fashionbelt #ugglife #crocswag #bearbrickart #kwscollection #funkofan #toycollection #hypefamily #urbanstreetwear #highstreetfashion #instastyle #fashionpost #styleblog #trendylook #goodquality #instashop #onlineshopping #worldwidedelivery #reliablequality #instadaily #explore #fyp #fashioninspo #outfitinspo #dailyoutfit #hypeaccount #collectibletoys #arttoys #vinylfigures #minifigurecollection #popculturecollectibles #rarefinds #exclusivetoys #hypeshoes #streetstylelook #urbanstylewear #fashionlovers #sneakerfreak #sneakerholic #footwearlover #accessorieslover #arcadegame #planeshooter #galaxystrike #retrogame #shootergame #bossfight #5levels #playonline #freegame</p>
+  </div>
+</noscript>
+</body>
+</html>
